@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Calculadora de Calor de Combustão</title>
+<meta charset="UTF-8">
+</head>
+
+<body style="font-family: Arial; padding:30px;">
+
+<h2>Calculadora de Calor de Combustão</h2>
+
+<p>Massa de água (g):</p>
+<input id="massa" type="number">
+
+<p>Temperatura inicial (°C):</p>
+<input id="t_inicial" type="number">
+
+<p>Temperatura final (°C):</p>
+<input id="t_final" type="number">
+
+<p>Massa do combustível (g):</p>
+<input id="massa_comb" type="number">
+
+<p>Massa molar do combustível (g/mol):</p>
+<input id="massa_molar" type="number">
+
+<br><br>
+
+<button onclick="calcular()">Calcular</button>
+
+<h3 id="resultado"></h3>
+
+<script>
+
+function calcular(){
+
+let m = parseFloat(document.getElementById("massa").value)
+let ti = parseFloat(document.getElementById("t_inicial").value)
+let tf = parseFloat(document.getElementById("t_final").value)
+
+let massa_comb = parseFloat(document.getElementById("massa_comb").value)
+let massa_molar = parseFloat(document.getElementById("massa_molar").value)
+
+let c = 4.18
+
+let deltaT = tf - ti
+
+let q = m * c * deltaT
+
+let q_kJ = q / 1000
+
+let mol = massa_comb / massa_molar
+
+let deltaH = q_kJ / mol
+
+document.getElementById("resultado").innerHTML =
+"Calor liberado: " + q_kJ.toFixed(2) + " kJ <br>" +
+"ΔH de combustão: " + deltaH.toFixed(2) + " kJ/mol"
+
+}
+
+</script>
+
+</body>
+</html>
